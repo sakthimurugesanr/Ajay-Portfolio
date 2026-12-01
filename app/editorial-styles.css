@@ -1,0 +1,123 @@
+/* Material, type and layout treatments for the six editorial sections. */
+:is(.archive-head, .toolkit-head, .process-head, .notes-head, .contact-lead) h2 em {
+  font-family: Georgia, 'Times New Roman', serif;
+  font-weight: 400;
+  letter-spacing: -.07em;
+}
+:is(.past-work, .skills, .showreel, .process, .testimonials, .contact) { min-height: auto; }
+
+/* Torn-paper archive. The cards sit inside the cutout so their focus rings stay visible. */
+.past-work { background: #151513; color: #f5f1e9; }
+.archive-layout { position: relative; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); row-gap: 1rem; isolation: isolate; }
+.archive-head { grid-column: 1 / -1; padding: clamp(2rem, 6vw, 6rem) clamp(1rem, 4vw, 4rem) clamp(3.2rem, 7vw, 7rem); color: #141411; position: relative; }
+.archive-head::before {
+  content: ''; position: absolute; z-index: -1; inset: 0;
+  background: repeating-linear-gradient(7deg, #1b160810 0 1px, transparent 1px 4px), linear-gradient(113deg, #f0e9d8, #cfc6af 76%, #dfd5bc);
+  clip-path: polygon(0 2%, 10% 0, 18% 2%, 25% 0, 37% 1%, 45% 0, 59% 2%, 75% 0, 81% 1%, 99% 0, 100% 11%, 99% 25%, 100% 48%, 99% 62%, 100% 85%, 99% 98%, 91% 94%, 82% 99%, 74% 96%, 65% 100%, 56% 96%, 48% 99%, 40% 95%, 33% 100%, 23% 97%, 15% 99%, 9% 96%, 0 99%);
+}
+.archive-head h2 { font-size: clamp(3rem, 10vw, 10rem); overflow-wrap: anywhere; }
+.archive-drawer { grid-column: 5 / -1; position: relative; z-index: 1; margin-top: clamp(-5rem, -5vw, -1.7rem); margin-right: clamp(.35rem, 3vw, 3rem); background: #171816; border: 1px solid #a59e8d; box-shadow: 8px 8px 0 #000; }
+.archive-folder { color: #f5f1e9; padding: clamp(1rem, 4vw, 3rem); }
+.archive-folder + .archive-folder { border-top: 1px dashed #655e52; }
+.archive-folder h3 { color: #d3ff39; font-size: clamp(1.25rem, 3vw, 2.4rem); font-weight: 800; }
+.archive-folder h4 { margin: 0; font-weight: 700; }
+.archive-folder article { padding-block: .85rem; }
+.archive-folder article + article { border-top: 1px solid #666458; }
+.archive-folder a { color: #d3ff39; display: inline-flex; align-items: center; min-height: 44px; text-decoration: underline; text-underline-offset: .26em; }
+
+/* Cyberpunk toolkit, with a large lead tile and a high-contrast grid. */
+.skills { background: #101212; }
+.toolkit-head h2 em { color: #d3ff39; }
+.skills .skills-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
+.skills .skill-card {
+  border-radius: 0; min-height: 122px; border: 1px solid #525747;
+  background: #1c201e; box-shadow: inset 0 1px #e8ff8b15; backdrop-filter: none;
+}
+.skills .skill-card:first-child { grid-column: span 2; grid-row: span 2; align-items: flex-start; justify-content: end; flex-direction: column; background: #d3ff39; color: #101408; }
+.skills .skill-card:first-child strong { font: 800 clamp(1.15rem, 2.8vw, 2.6rem)/1 var(--font-syne); letter-spacing: -.055em; }
+.skills .skill-card:first-child small { color: #303912; }
+.skills .skill-card:last-child { grid-column: 1 / -1; background: #262e32; }
+.skills .skill-card:hover { border-color: #d3ff39; transform: translateY(-2px); }
+.skills .skill-card:first-child:hover { border-color: #f8ffe5; }
+.skills .skill-card small { color: #d1d8cc; }
+.skills .tool-mark { border-color: #6e765e; border-radius: 0; }
+.skills .tool-crawl { border-color: #525747; }
+.skills .tool-crawl > div { border: 0; }
+.skills .tool-crawl span span { color: #d1d8cc; }
+
+/* Analog film presentation. Grain and the edge light stay outside the video controls. */
+.showreel { background: #ebe6db; color: #191714; }
+.reel-editorial { margin-bottom: clamp(1.3rem, 3vw, 3rem); padding-bottom: .7rem; border-bottom: 1px solid #6d6457; }
+.reel-editorial h2 { display: flex; align-items: baseline; flex-wrap: wrap; column-gap: .19em; font-size: clamp(2.8rem, 9vw, 9rem); line-height: .93; }
+.reel-title-line { display: block; overflow: hidden; padding: .08em .12em .14em 0; }
+.reel-title-word { display: inline-block; }
+.reel-title-line + .reel-title-line { color: #782c19; font: italic 400 1.04em/.93 Georgia, serif; letter-spacing: -.075em; }
+.showreel .player { color: #f6f1e7; background: #191717; border-color: #3d3129; }
+.showreel .video-viewport { margin-inline: clamp(7px, 2vw, 28px); background: #080706; isolation: isolate; }
+.reel-light { position: relative; overflow: hidden; height: 7px; margin-bottom: 8px; background: #272019; }
+.reel-light::after {
+  content: ''; position: absolute; inset: 0 auto 0 0; width: 29%; pointer-events: none;
+  background: linear-gradient(90deg, transparent, #ad3e17 40%, #e6ab7b 56%, transparent);
+}
+.showreel .video-play { z-index: 1; }
+.showreel .player-stage:fullscreen .video-viewport { margin: 0; }
+.showreel .player-controls { border-top: 1px solid #5c4a40; }
+.showreel .timeline { color: #f8f0e1; }
+.showreel :focus-visible { outline-color: #d74a24; }
+
+/* An offset editorial index for the workflow. */
+.process { color: #eeeee5; --muted: #c0c0b4; background: #191a16; }
+.process-grid { grid-template-columns: minmax(0, .95fr) minmax(0, 1.05fr); gap: clamp(1.4rem, 6vw, 6rem); }
+.process h2 { font-size: clamp(2.45rem, 5.8vw, 6.25rem); }
+.process-head em { color: #d3ff39; }
+.process-list { margin-top: clamp(0rem, 3.4vw, 3rem); padding-left: 1.25rem; border-top: 1px solid #707061; }
+.process-list li { grid-template-columns: 2.2rem minmax(0, 1fr); border-color: #707061; }
+.process-list li > span { color: #d3ff39; background: #191a16; }
+.process-list li:nth-child(odd) > div { padding-left: clamp(.35rem, 1.5vw, 1.5rem); }
+.process-line { left: 0; }
+.process-line path { stroke: #d3ff39; }
+
+/* Noir type and an inset white quote panel. */
+.testimonials { background: #090909; color: #f6f6f1; }
+.notes-head h2 em { color: #c0c0b9; }
+.testimonials .section-aside { color: #d0d0c9; }
+.testimonials .quote-view { margin-left: clamp(0rem, 9vw, 9rem); }
+.testimonials .quote { align-content: center; color: #181815; background: #f7f7ef; border: 0; box-shadow: inset 0 0 0 7px #dcdcd2; }
+.testimonials .quote-mark { color: #21211e; font: italic 400 clamp(3rem, 8vw, 7rem)/.56 Georgia, serif; }
+.testimonials .quote blockquote { font: italic 400 clamp(1.38rem, 3.4vw, 3.2rem)/1.12 Georgia, serif; letter-spacing: -.035em; }
+.testimonials .quote figcaption { color: #3f3f39; }
+.testimonials .quote-controls .action { border-color: #888880; }
+
+/* The final spread pairs oversized type with a staggered, wired-in form. */
+.contact {
+  background: radial-gradient(ellipse 34% 49% at var(--glow-x, 22%) var(--glow-y, 30%), #344020 0%, transparent 100%),
+    repeating-linear-gradient(135deg, #ebffd505 0 1px, transparent 1px 9px), #141713;
+}
+.contact-grid { grid-template-columns: minmax(0, 1.03fr) minmax(0, 1fr); gap: clamp(1.4rem, 5vw, 5.5rem); align-items: start; }
+.contact-lead { padding-top: clamp(.2rem, 2.5vw, 2.2rem); }
+.contact h2 { color: #f4f5e9; font-size: clamp(2.4rem, 7.8vw, 8rem); }
+.contact-lead h2 em { display: block; color: #d3ff39; }
+.contact p, .contact .field label { color: #e1e8d7; }
+.contact .form-status[role=alert], .contact .field p { color: #ffb8a7; }
+.contact form { min-width: 0; margin-top: clamp(.4rem, 5vw, 4.5rem); padding: clamp(.9rem, 3.7vw, 3rem); border: 1px solid #b0cc72; background: #141813; box-shadow: 7px 7px 0 #d3ff39; }
+.contact .field :is(input, textarea) { border-color: #737e66; background: #1e2519; }
+.contact .action-main { background: #d3ff39; }
+.contact .action-main:hover { background: #f4f5e9; }
+
+@media (max-width: 760px) {
+  .archive-drawer { grid-column: 2 / -1; }
+  .skills .skills-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .skills .skill-card:first-child { grid-row: auto; min-height: 145px; }
+}
+@media (max-width: 650px) {
+  .process-grid, .contact-grid { grid-template-columns: minmax(0, 1fr); }
+  .process-list, .contact form { margin-top: 0; }
+  .contact form { margin-right: 7px; }
+  .contact h2 { font-size: clamp(3rem, 11vw, 4.9rem); }
+  .skills .skill-card { min-height: 95px; }
+  .showreel .video-viewport { height: clamp(170px, 56vw, 340px); }
+  .testimonials .quote-view { margin-left: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .skills .skill-card:hover { transform: none; }
+}
