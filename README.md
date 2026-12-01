@@ -30,7 +30,7 @@ npm install -D tailwindcss@^3 postcss autoprefixer @types/three@^0.179
 
 - Set the palette in `app/globals.css` and mirror the values in `tailwind.config.ts` where Tailwind utilities need them.
 - Replace the locally hosted Syne and Inter files in `app/fonts/` and adjust the variables in `app/layout.tsx` if the typefaces change.
-- Edit `lib/data.ts` and replace the concept artwork, demo clips and illustrative editing workspace in `public/media/`. The supplied clips are silent motion studies made from generated stills. Add captions to the showreel for any replacement video containing dialogue or other meaningful audio.
+- Edit `lib/data.ts` and replace the concept artwork and demo clips in `public/media/`. The About portrait uses `public/media/ajay-kumar-black-and-white.webp`. The supplied clips are silent motion studies made from generated stills. Add captions to the showreel for any replacement video containing dialogue or other meaningful audio.
 - Fill in verified metrics, replace the sample testimonials with quotes you have permission to publish, and add your actual social profiles in `lib/data.ts`.
 - Add your qualifications to `education` and earlier projects to `pastWork` in `lib/data.ts`. Past projects are grouped by category. Selected Work uses the separate `projects` list and its category filters.
 - Update the page title, description and Open Graph media in `app/layout.tsx`. Set `NEXT_PUBLIC_SITE_URL` to your canonical domain.

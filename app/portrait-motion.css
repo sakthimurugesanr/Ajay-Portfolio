@@ -6,24 +6,7 @@ main > section { --section-progress: 0; }
   background: linear-gradient(90deg, #0a0a0a, transparent 51%), linear-gradient(0deg, #0a0a0a 1%, transparent 25%, transparent 77%, #0a0a0abc);
 }
 .hero-art .hero-poster { object-fit: cover; object-position: 58% 50%; opacity: .84; }
-.hero-main {
-  display: grid; grid-template-columns: minmax(0, .76fr) minmax(0, 1.24fr);
-  gap: clamp(1.1rem, 6vw, 6rem);
-}
-.hero-portrait {
-  width: min(100%, 35svh, 365px); justify-self: start; align-self: center;
-  position: relative; padding: 5px; border: 1px solid #abff61;
-  background: #11170d; box-shadow: 9px 9px 0 #a7e9542e, 0 30px 50px #0007;
-}
-.hero-portrait::after {
-  content: ''; position: absolute; inset: -4px auto auto -4px; width: 22px; height: 22px;
-  border-top: 3px solid var(--accent); border-left: 3px solid var(--accent); pointer-events: none;
-}
-.hero-portrait img { display: block; width: 100%; height: auto; }
-.hero-title {
-  justify-self: start; flex-direction: column; gap: .055em; min-width: 0;
-  font-size: clamp(2.1rem, min(7.1vw, 14svh), 8.4rem); line-height: .82;
-}
+.hero-main { justify-content: center; }
 
 /* Depth belongs to the visual layers. Their frames and interactive targets stay in flow. */
 .education-card { position: relative; isolation: isolate; }
@@ -67,12 +50,6 @@ main > section { --section-progress: 0; }
 
   /* Camera sweep. The zoom leaves room for perspective without uncovering the hero’s edges. */
   .hero-art .hero-poster { transform: perspective(1700px) scale(1.31) translate(calc(var(--depth-travel) * 12%), calc(var(--depth-travel) * -24%)) rotateY(calc(var(--depth-travel) * 12deg)); }
-  .hero-portrait { translate: 0 calc(var(--section-progress) * 46px); }
-  .hero-portrait img { transform: perspective(760px) rotateY(calc(var(--depth-travel) * -16deg)) translateZ(calc(var(--depth-travel) * 24px)); }
-
-  /* Portrait dolly, with a horizontal counter-shift inside its crop. */
-  .about-image img { scale: 1.27; translate: calc(var(--depth-travel) * -18%) calc(var(--depth-travel) * 20%); transform: perspective(1180px) rotateX(calc(var(--depth-travel) * 10deg)) translateZ(calc(var(--depth-travel) * 24px)); }
-
   /* Pressed paper. A moving impression turns beneath the fixed education copy. */
   .education-card { box-shadow: calc(8px + var(--depth-travel) * 5px) calc(9px - var(--depth-travel) * 8px) 0 var(--ink); }
   .education-card::before { transform: perspective(600px) translate(calc(var(--depth-travel) * 65%), calc(var(--depth-travel) * -27%)) rotateX(calc(var(--depth-travel) * -32deg)) rotateZ(-9deg); }
@@ -121,10 +98,7 @@ main > section { --section-progress: 0; }
 @media (max-width: 650px) {
   .hero { min-height: 100svh; }
   main > section { --depth-strength: .9; }
-  .hero-main {
-    grid-template-columns: minmax(0, 1fr); align-content: center;
-    gap: clamp(.55rem, 2.5svh, 1.25rem);
-  }
-  .hero-portrait { width: clamp(86px, min(35vw, 20svh), 156px); align-self: start; }
+  .hero-main { justify-content: flex-start; }
   .hero-title { font-size: clamp(2rem, min(13vw, 8.5svh), 5.3rem); }
 }
+

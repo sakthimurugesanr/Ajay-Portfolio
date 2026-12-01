@@ -139,12 +139,8 @@ p { max-width: 55ch; }
 .about-grid, .process-grid, .contact-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: center; gap: clamp(24px, 4vw, 64px); }
 .about-copy p, .contact p { margin-top: 1.45rem; color: var(--muted); font-size: clamp(1rem, 1.45vw, 1.3rem); }
 .about-frame { overflow: hidden; background: #24291c; }
-.about-image { position: relative; aspect-ratio: 1 / 1.08; min-height: 250px; overflow: hidden; background: #24291c; }
-.about-image img { object-fit: cover; scale: 1.16; filter: grayscale(1); transition: filter .45s; }
-.about-image::after { content: ''; position: absolute; inset: 0; background: #889932; mix-blend-mode: multiply; opacity: .6; transition: opacity .4s; pointer-events: none; }
-.about-image.is-done:not(:hover) img { filter: grayscale(1); }
-.about-image:hover img { filter: none; }
-.about-image:hover::after { opacity: 0; }
+.about-image { position: relative; aspect-ratio: 425 / 502; overflow: hidden; }
+.about-image img { object-fit: cover; filter: grayscale(1); }
 .metrics { display: flex; gap: 1.15rem; margin-top: 2rem; flex-wrap: wrap; }
 .metrics dd { color: var(--accent); font-weight: 800; font-size: 1.75rem; }
 .metrics dt { color: var(--muted); font-size: .8rem; }
@@ -244,7 +240,6 @@ p { max-width: 55ch; }
   .timeline-playhead { left: calc(100% / 3 * (var(--clip, 0) + var(--time, 0))); }
   .about-grid, .process-grid, .contact-grid { grid-template-columns: minmax(0, 1fr); }
   .contact h2 { font-size: clamp(2.15rem, 11.1vw, 5rem); }
-  .about-image { aspect-ratio: 1 / .85; }
   .skill-card { gap: .45rem; min-height: 88px; padding: .5rem; font-size: .82rem; }
   .tool-mark { width: 33px; height: 36px; font-size: .9rem; }
   .skills-grid { gap: 8px; }

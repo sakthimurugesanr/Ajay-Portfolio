@@ -15,6 +15,6 @@ export default function Skills() {
         <span className="tool-mark" aria-hidden="true">{logo ? <Image src={`/tools/${logo}.svg`} alt="" width={36} height={36} /> : 'DR'}</span><span><strong>{name}</strong><small>{label}</small></span>
       </li>)}</ul>
     </div>
-    <div className="tool-crawl" aria-hidden="true" data-paused={paused}><div><span>{[...skills, ...skills].map(([name], i) => <span key={i}>{name}<i>✳</i></span>)}</span></div></div>
+    <div className="tool-crawl" aria-hidden="true" data-paused={paused}><div><span>{[...skills, ...skills].map(([name], i) => <span key={i}>{name}<i>•</i></span>)}</span></div></div>
   </section>;
 }

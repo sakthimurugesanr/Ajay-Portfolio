@@ -1,6 +1,5 @@
 import type { Metadata } from 'next';
 import localFont from 'next/font/local';
-import Script from 'next/script';
 import './globals.css';
 import './section-styles.css';
 import './editorial-styles.css';
@@ -20,6 +19,5 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return <html lang="en" data-type="service" className={`${syne.variable} ${inter.variable}`}><body>
     <a className="skip" href="#main">Skip to content</a>{children}
-    <Script src="/assets/moments/moments.js" type="module" strategy="afterInteractive" />
   </body></html>;
 }

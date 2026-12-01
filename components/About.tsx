@@ -25,7 +25,7 @@ export default function About() {
         <p>I work across the frame and the timeline, from the first visual direction to the final export.</p>
         {metrics.some(metric => metric.value !== null) && <dl className="metrics">{metrics.filter(metric => metric.value !== null).map(metric => <div key={metric.label}><dt>{metric.label}</dt><dd data-count={metric.value}>{metric.value}</dd></div>)}</dl>}
       </div></div>
-      <div className="about-frame"><figure className="about-image" data-visual data-moment="picture-develops"><Image src="/media/portrait.webp" fill alt="Illustrative editing workspace with a silhouetted figure" sizes="(max-width: 760px) 100vw, 45vw" /></figure></div>
+      <div className="about-frame"><figure className="about-image" data-visual><Image src="/media/ajay-kumar-black-and-white.webp" fill alt="Black-and-white portrait of Ajay Kumar" sizes="(max-width: 650px) min(70vw, 280px), 340px" /></figure></div>
     </div>
   </section>;
 }
