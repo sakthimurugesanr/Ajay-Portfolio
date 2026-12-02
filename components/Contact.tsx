@@ -31,7 +31,7 @@ export default function Contact() {
     event.currentTarget.style.setProperty('--glow-y', `${event.clientY - box.top}px`);
   }}>
     <div className="wrap contact-grid">
-      <div className="contact-lead"><h2>Let’s <em>create.</em></h2><p>Tell me what you’re making, what you need, and when it needs to go live.</p></div>
+      <div className="contact-lead"><h2>Start a <em>project</em></h2><p>Working on a campaign, a brand update, or a short-form video? Share your audience, what you need to make, and when it should go live.</p></div>
       <form onSubmit={handleSubmit(send)} noValidate>
         {(['name', 'email', 'message'] as const).map(field => {
           const props = { ...register(field), id: `${id}-${field}`, placeholder: ' ', 'aria-invalid': !!errors[field],
@@ -43,9 +43,9 @@ export default function Contact() {
           </div>;
         })}
         <div hidden><label htmlFor={`${id}-website`}>Website</label><input {...register('website')} id={`${id}-website`} tabIndex={-1} autoComplete="off" /></div>
-        <button ref={submit} type="submit" className="action action-main mono" disabled={isSubmitting}>{isSubmitting ? 'Sending brief…' : 'Send project brief'} <span aria-hidden="true">↗</span></button>
+        <button ref={submit} type="submit" className="action action-main mono" disabled={isSubmitting}>{isSubmitting ? 'Sending inquiry…' : 'Send project inquiry'} <span aria-hidden="true">↗</span></button>
         {errors.root && <p role="alert" className="form-status">{errors.root.message}</p>}
-        {isSubmitSuccessful && <p role="status" className="form-status">Your project brief was sent.</p>}
+        {isSubmitSuccessful && <p role="status" className="form-status">Your project inquiry was sent.</p>}
       </form>
     </div>
   </section>;

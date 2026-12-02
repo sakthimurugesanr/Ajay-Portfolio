@@ -1,32 +1,25 @@
-'use client';
-import { useRef, useState } from 'react';
-import { testimonials } from '@/lib/data';
+const collaboration = [
+  {
+    title: 'A direction we can agree on',
+    copy: 'I share references and early concepts so we can agree on the visual direction before production starts.',
+  },
+  {
+    title: 'Feedback with a purpose',
+    copy: 'At each review, I explain the choices behind the work and flag the decisions that need your input.',
+  },
+  {
+    title: 'Files ready to use',
+    copy: 'You receive the agreed formats for each channel, along with any source files included in the brief.',
+  },
+];
 
 export default function Testimonials() {
-  const [step, setStep] = useState(0);
-  const start = useRef<number | null>(null);
-  if (!testimonials.length) return null;
-  const active = ((step % testimonials.length) + testimonials.length) % testimonials.length;
-  const angle = 360 / testimonials.length;
-  return <section id="testimonials" className="section testimonials">
+  return <section id="testimonials" className="section collaboration" aria-labelledby="collaboration-title">
     <div className="wrap">
-      <div className="section-heading notes-head"><h2>Client <em>notes.</em></h2><span className="section-aside mono">Sample testimonials</span></div>
-      <div className="quote-view" onPointerDown={event => { start.current = event.clientX; event.currentTarget.setPointerCapture(event.pointerId); }}
-        onPointerCancel={() => { start.current = null; }}
-        onPointerUp={event => {
-          if (start.current === null) return;
-          const delta = event.clientX - start.current;
-          if (Math.abs(delta) > 36) setStep(value => value + (delta < 0 ? 1 : -1));
-          start.current = null;
-        }}>
-        <div className="quote-cylinder" style={{ '--rotation': `${step * -angle}deg` } as React.CSSProperties}>
-          {testimonials.map(({ quote, name, role }, index) => <figure className="quote" key={quote} aria-hidden={index !== active} style={{ '--angle': `${index * angle}deg` } as React.CSSProperties}>
-            <span className="quote-mark" aria-hidden="true">“</span>
-            <blockquote>{quote}</blockquote><figcaption className="mono">{name ? `${name} / ` : ''}{role}</figcaption>
-          </figure>)}
-        </div>
-      </div>
-      <div className="quote-controls"><button className="action" type="button" aria-label="Previous testimonial" onClick={() => setStep(value => value - 1)}>←</button><span className="mono" aria-live="polite">{active + 1} / {testimonials.length}</span><button className="action" type="button" aria-label="Next testimonial" onClick={() => setStep(value => value + 1)}>→</button></div>
+      <div className="section-heading"><h2 id="collaboration-title">Working together</h2></div>
+      <ul className="collaboration-grid">
+        {collaboration.map(({ title, copy }) => <li key={title}><h3>{title}</h3><p>{copy}</p></li>)}
+      </ul>
     </div>
   </section>;
 }

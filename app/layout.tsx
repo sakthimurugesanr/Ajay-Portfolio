@@ -17,7 +17,13 @@ export const metadata: Metadata = {
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
-  return <html lang="en" data-type="service" className={`${syne.variable} ${inter.variable}`}><body>
+  return <html lang="en" data-type="service" className={`${syne.variable} ${inter.variable}`}>
+    <head>
+      <link rel="preconnect" href="https://fonts.googleapis.com" />
+      <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
+      <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Birthstone&display=swap" />
+    </head>
+    <body>
     <a className="skip" href="#main">Skip to content</a>{children}
   </body></html>;
 }

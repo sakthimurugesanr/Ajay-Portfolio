@@ -1,23 +1,48 @@
-// All projects, clips, counts and feedback below are demo content.
-export const projects = [
-  { id: 'afterimage', title: 'Afterimage', kind: 'Editorial design', image: '/media/afterimage.webp', alt: 'Cobalt blue Afterimage poster with folded paper', description: 'An editorial concept built around the persistence of an image after it leaves the screen. Oversized typography and a limited blue palette carry the idea across the cover and poster.' },
-  { id: 'redline', title: 'Redline', kind: 'Art direction', image: '/media/redline.webp', alt: 'Red aluminium cans on dark stone', description: 'A beverage campaign concept with hard side light, a saturated red palette and spare compositions designed to hold up across print and social crops.' },
-  { id: 'nightshift', title: 'Night Shift', kind: 'Motion stills', image: '/media/nightshift.webp', alt: 'Silhouette in a rain-soaked street at night', description: 'A short visual study in pace and contrast. Reflections, pools of light and pauses between cuts hold a nighttime sequence together.' },
-];
+const colourPsychologyPath = "/assets/works/Carousel%20Poster's-20261202T153243Z-1-001/Carousel%20Poster_s/Color%20Psychology";
 
-export const clips = [
-  { title: 'Showreel', image: '/media/nightshift.webp', src: '/media/reel.mp4' },
-  { title: 'Afterimage', image: '/media/afterimage.webp', src: '/media/afterimage.mp4' },
-  { title: 'Redline', image: '/media/redline.webp', src: '/media/redline.mp4' },
+export const colourPsychologySlides = [
+  { number: 2, color: 'Blue', alt: 'Blue sculpted portrait beside a list of emotions associated with blue' },
+  { number: 4, color: 'Black', alt: 'Black sculpted portrait beside words including power and elegance' },
+  { number: 5, color: 'Red', alt: 'Red sculpted portrait beside words including love and energy' },
+  { number: 6, color: 'Yellow', alt: 'Yellow sculpted portrait beside words including optimism and happiness' },
+  { number: 10, color: 'Green', alt: 'Green sculpted portrait beside words including growth and harmony' },
+  { number: 11, color: 'Purple', alt: 'Purple sculpted portrait beside words including creativity and imagination' },
+].map(slide => ({ ...slide, src: `${colourPsychologyPath}/${slide.number}.png` }));
+
+// Featured projects.
+export const projects = [
+  {
+    id: 'colour-psychology',
+    title: 'Colour Psychology',
+    kind: 'Carousel design',
+    image: colourPsychologySlides[0].src,
+    alt: colourPsychologySlides[0].alt,
+    description: 'Six slides exploring how colour communicates different feelings in visual design.',
+  },
+  {
+    id: 'brand',
+    title: 'Brand',
+    kind: 'Carousel design',
+    image: "/assets/works/Carousel%20Poster's-20261202T153243Z-1-001/Carousel%20Poster_s/Brand/1.png",
+    alt: 'Brand carousel cover with bold gradient lettering',
+    description: 'A carousel cover about how a brand communicates its story and promise across customer interactions.',
+  },
+  {
+    id: 'build-a-brand',
+    title: 'Build a Brand That Speaks',
+    kind: 'Poster design',
+    image: "/assets/works/Poster's-20261202T153255Z-1-001/Poster_s/IMG-20251205-WA0023.jpg",
+    alt: 'Four-panel branding poster pairing black-and-white portraits with short statements about brands',
+    description: 'A four-panel poster about building a clear, consistent brand voice.',
+  },
 ];
 
 export const skills = [
-  ['Photoshop', 'Image editing', 'adobe-photoshop'],
-  ['Illustrator', 'Vector graphics', 'adobe-illustrator'],
-  ['Premiere Pro', 'Video editing', 'adobe-premiere'],
-  ['After Effects', 'Motion graphics', 'adobe-after-effects'],
-  ['DaVinci Resolve', 'Colour grading', ''],
-  ['Figma', 'Layout and prototyping', 'figma'],
+  ['Adobe Photoshop', 'Image editing', 'adobe-photoshop'],
+  ['Adobe Illustrator', 'Vector graphics', 'adobe-illustrator'],
+  ['Adobe Premiere Pro', 'Video editing', 'adobe-premiere'],
+  ['Adobe After Effects', 'Motion graphics', 'adobe-after-effects'],
+  ['Canva', 'Social media design', ''],
 ];
 
 export const metrics = [
@@ -26,23 +51,34 @@ export const metrics = [
   { label: 'Clients worked with', value: null },
 ] satisfies { label: string; value: number | null }[];
 
-export const testimonials = [
-  { quote: 'The first cut gave us something concrete to react to. By the final round, every shot felt like it belonged.', name: '', role: 'Video editing' },
-  { quote: 'The poster and the social crops felt like parts of the same design, even when we used them at very different sizes.', name: '', role: 'Graphic design' },
-  { quote: 'We always knew what was ready to review and what was still in progress.', name: '', role: 'Project collaboration' },
-];
-
 export const processSteps = [
-  ['Brief', 'Define the audience, format and deadline.'],
-  ['Concept', 'Agree on a visual direction and a few reference frames.'],
-  ['Design', 'Build the artwork and test it in its intended formats.'],
-  ['Edit', 'Shape the sequence, sound and pacing through review cuts.'],
-  ['Deliver', 'Export the agreed formats and hand over the source files.'],
+  ['Define the brief', 'Identify the audience, the message, and where the work needs to live.'],
+  ['Set the direction', 'Use references and early concepts to agree on the visual language.'],
+  ['Build the work', 'Develop layouts, motion, or edits and test them in their intended formats.'],
+  ['Refine through review', 'Use feedback to sharpen the hierarchy, pacing, and details.'],
+  ['Prepare the handoff', 'Check the final files and export the versions agreed in the brief.'],
 ];
 
 // Add verified profiles before publishing.
 export const socials: { label: string; href: string }[] = [];
 
-export const education: { qualification: string; institution: string; period: string; details?: string }[] = [];
+export const experience = [
+  {
+    period: '2025',
+    role: 'Graphic Designer & Video Editor',
+    company: 'THE FOKXX COMPANY',
+    description: 'Spent one year designing branded graphics and social media content and editing videos that supported the company’s visual identity.',
+  },
+  {
+    period: '2022–2023',
+    role: 'Payment Posting',
+    company: 'Access HealthCare',
+    description: 'Worked in health insurance payment posting for 1.8 years. I bring the analytical skills, attention to detail, and project management experience I developed there to my design work.',
+  },
+];
 
-export const pastWork: { title: string; category: string; year?: string; details: string; href?: string }[] = [];
+export const education = [
+  { qualification: 'Bachelor of Commerce', institution: 'Angappa College of Arts & Science', period: 'July 2018 – April 2021' },
+  { qualification: 'HSC', institution: 'City Corporation Hr. Sec. School', period: 'June 2018 – April 2019' },
+  { qualification: 'SSLC', institution: 'St’Anns Matric Hr. Sec. School', period: 'June 2016 – April 2017' },
+];

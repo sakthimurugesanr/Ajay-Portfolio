@@ -19,40 +19,63 @@
 .about .about-grid { grid-template-columns: minmax(0, 1.3fr) minmax(0, .7fr); }
 .about h2 { font-size: clamp(2.15rem, 5.4vw, 5.6rem); }
 .about-copy p, .about .metrics dt { color: #494b43; }
+.about-highlight {
+  padding: .06em .24em; border-radius: .14em; background: #632b94; color: #fff;
+  font-weight: 750; -webkit-box-decoration-break: clone; box-decoration-break: clone;
+}
+.about-copy .about-signature {
+  position: relative; width: fit-content; margin-top: clamp(1rem, 2.5vw, 1.8rem); color: #632b94;
+  padding-bottom: .1em;
+  font: 700 clamp(2.75rem, 6vw, 4.75rem)/1.12 "Birthstone", "Segoe Script", "Brush Script MT", cursive;
+}
+.about-signature-line {
+  position: absolute; inset: auto 0 .035em .06em; height: .045em;
+  border-radius: 100% 28% 72% 32%; background: currentColor; transform-origin: left center;
+}
 .about .metrics dd { color: #465817; }
 .about .about-frame { width: min(100%, 340px); justify-self: end; background: #111; box-shadow: 8px 8px 0 #a0bd5d; }
 
 /* Neo-brutalism — Education */
 .education { --ink: #13140f; color: var(--ink); background: #c6ff00; border-top: 4px solid var(--ink); }
-.education-grid { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1fr); align-items: center; gap: clamp(2rem, 8vw, 8rem); min-height: min(58svh, 570px); }
-.education-grid > div:first-child > p { margin-top: 1.3rem; }
-.education h2 { font-size: clamp(2.3rem, 6.5vw, 7rem); }
-.education-records { display: grid; gap: 1rem; }
-.education-card { padding: clamp(1.4rem, 4vw, 4rem); margin: 0 9px 9px 0; background: #fffdf1; border: 3px solid var(--ink); box-shadow: 8px 8px 0 var(--ink); }
+.background-layout {
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start; gap: clamp(1.5rem, 5vw, 5rem);
+}
+.background-layout h2 { margin-bottom: clamp(1.5rem, 4vw, 3rem); }
+.education h2 { font-size: clamp(2.2rem, 5vw, 5rem); }
+.education-records { display: grid; gap: 1rem; list-style: none; padding: 0; margin: 0; }
+.education-card { padding: clamp(1rem, 2.5vw, 2rem); margin: 0 9px 9px 0; background: #fffdf1; border: 3px solid var(--ink); box-shadow: 8px 8px 0 var(--ink); }
 .education-card h3 { font-size: clamp(1.2rem, 2.7vw, 2.5rem); font-weight: 800; }
-.education-icon { width: 64px; margin-bottom: 1.6rem; }
-.education-card p + p { margin-top: .55rem; }
+.education-card h3 + p, .education-card p + p { margin-top: .55rem; }
 .education :focus-visible { outline-color: #13140f; }
 
-/* Bento grid — Selected Work */
+/* Concept artwork and category filters. */
 .work { background: #10120f; }
 .work .section-heading { margin-bottom: 1.5rem; }
-.work-filters { display: flex; flex-wrap: wrap; gap: .5rem; margin-bottom: 1.75rem; }
+.work-filters { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: 1.25rem; }
 .work-filters button { min-height: 44px; padding: .5rem .95rem; border: 1px solid #55594c; border-radius: 50px; color: var(--paper); background: #191c17; font-size: .88rem; }
 .work-filters button:hover { border-color: var(--accent); }
 .work-filters button[aria-pressed=true] { color: #14160e; background: var(--accent); border-color: var(--accent); }
-.work-bento { display: grid; grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr); gap: clamp(.75rem, 2vw, 1.5rem); }
+.work-bento { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(.75rem, 2vw, 1.5rem); }
 .work-bento .project { width: auto; min-width: 0; }
-.work-bento .project:first-child { grid-row: span 2; }
 .work-bento .project-card { display: flex; flex-direction: column; height: 100%; overflow: hidden; border: 1px solid #34382d; border-radius: 16px; background: #171b15; transform: none; }
-.work-bento .project-visual { width: 100%; flex: 1 0 auto; max-height: none; aspect-ratio: 2.35; }
-.work-bento .project:first-child .project-visual { aspect-ratio: 1.4; }
+.work-bento .project-visual { width: 100%; flex: none; max-height: none; aspect-ratio: 4 / 5; }
+.work-bento .project-visual img { object-fit: contain; }
+.work-bento .project-card:hover img { transform: none; filter: none; }
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .work-bento .project-card:hover { transform: translateY(-2px); }
+}
 .work-bento .project-meta { width: 100%; padding: .85rem clamp(.7rem, 1.8vw, 1.3rem); border-bottom: 0; flex-wrap: wrap; }
 .work-bento .project-meta strong { font-size: clamp(1.3rem, 2.6vw, 2.2rem); }
-.work-bento .project:first-child .project-meta strong { font-size: clamp(1.7rem, 3.5vw, 3rem); }
-.work-bento[data-filtered=true] .project:first-child { grid-row: auto; }
 
-@media (max-width: 820px) {
+/* Portfolio categories reuse the Concept projects cards. */
+.portfolio-work .work-filters { margin: 0 0 clamp(1.25rem, 3vw, 2.5rem); }
+.artwork-grid { list-style: none; padding: 0; margin: 0; }
+.artwork-grid[data-story="true"] .project-visual { aspect-ratio: 9 / 16; }
+.artwork-series + .artwork-series { margin-top: clamp(1.5rem, 4vw, 3.5rem); }
+.artwork-series h3 { margin: 0 0 .9rem; font-size: clamp(1.15rem, 2vw, 1.6rem); }
+
+@media (max-width: 950px) {
   .nav { grid-template-columns: 1fr 1fr; }
   .desktop-nav, .nav-contact { display: none; }
   .menu-toggle { display: inline-flex; align-items: center; gap: .6rem; }
@@ -63,9 +86,32 @@
   .about .about-grid { grid-template-columns: minmax(0, 1fr); gap: 1.25rem; }
   .about .about-frame { width: min(100%, 70vw, 280px); justify-self: center; }
   .about-copy p { margin-top: .85rem; }
-  .education-grid, .work-bento { grid-template-columns: minmax(0, 1fr); }
-  .education-grid { min-height: auto; }
-  .work-bento .project:first-child { grid-row: auto; }
-  .work-bento .project-visual { aspect-ratio: 1.55; }
+  .background-layout { grid-template-columns: minmax(0, 1fr); }
+  .education h2 { font-size: clamp(1.65rem, 7.75vw, 2.2rem); }
   .work-bento .project-meta > span { text-align: left; }
+}
+
+.featured-slide[data-active="false"] { opacity: 0; }
+.featured-thumbnails { display: flex; flex-wrap: wrap; gap: .65rem; margin-top: 1rem; }
+.featured-thumbnails button {
+  display: grid; gap: .35rem; padding: .3rem; text-align: center; font-size: .8rem;
+  border: 1px solid var(--line); border-radius: .4rem; background: var(--panel);
+}
+.featured-thumbnails button[aria-pressed="true"] { border-color: var(--accent); color: var(--accent); }
+.featured-thumbnails img { width: clamp(52px, 12vw, 80px); height: auto; }
+
+@media (max-width: 900px) {
+  .work-bento { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .work-bento .project-meta strong { font-size: clamp(1.1rem, 3vw, 1.7rem); }
+}
+@media (max-width: 479px) {
+  .work-bento { grid-template-columns: minmax(0, 1fr); }
+  .case-bar .mono { font-size: .65rem; }
+  .featured-thumbnails { gap: .45rem; }
+  .featured-thumbnails button { min-width: 44px; min-height: 44px; }
+  .featured-thumbnails img { width: clamp(42px, 12vw, 58px); }
+}
+@media (max-height: 540px) and (orientation: landscape) {
+  .site-menu > div { gap: .6rem; }
+  .site-menu nav a { font-size: clamp(1.35rem, 6vh, 2.4rem); min-height: 44px; }
 }

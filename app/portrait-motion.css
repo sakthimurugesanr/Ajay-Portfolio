@@ -29,15 +29,7 @@ main > section { --section-progress: 0; }
 .tool-cube i:nth-child(4) { --side: -90deg; }
 .tool-cube i:nth-child(5) { transform: rotateX(90deg) translateZ(calc(var(--face) / 2)); }
 .tool-cube i:nth-child(6) { transform: rotateX(-90deg) translateZ(calc(var(--face) / 2)); }
-.process-list li > span { position: relative; isolation: isolate; }
-.process-list li > span::before {
-  content: ''; position: absolute; inset: -4px 2px -4px -4px; z-index: -1;
-  border: 1px solid #d3ff3961; background: #303523; pointer-events: none;
-}
-.testimonials .quote::before {
-  content: ''; position: absolute; inset: 3% 2%; pointer-events: none;
-  border: 2px solid #57575155; transform-origin: right center;
-}
+
 .contact form { position: relative; isolation: isolate; }
 .contact form::before {
   content: ''; position: absolute; inset: 2% 2% auto; height: 1rem; z-index: -1;
@@ -54,15 +46,6 @@ main > section { --section-progress: 0; }
   .education-card { box-shadow: calc(8px + var(--depth-travel) * 5px) calc(9px - var(--depth-travel) * 8px) 0 var(--ink); }
   .education-card::before { transform: perspective(600px) translate(calc(var(--depth-travel) * 65%), calc(var(--depth-travel) * -27%)) rotateX(calc(var(--depth-travel) * -32deg)) rotateZ(-9deg); }
 
-  /* Gallery cards pull past one another using opposing transforms within the image frames. */
-  .work-bento .project { --gallery-direction: 1; }
-  .work-bento .project:nth-child(even) { --gallery-direction: -1; }
-  .work-bento .project-visual { perspective: 720px; }
-  .work-bento .project-visual img {
-    scale: 1.24; translate: calc(var(--depth-travel) * var(--gallery-direction) * 17%) calc(var(--depth-travel) * var(--gallery-direction) * -16%);
-    rotate: y calc(var(--depth-travel) * var(--gallery-direction) * 16deg);
-  }
-
   /* Torn paper tilts like a page lifting from its spine. */
   .archive-head::before {
     transform-origin: 0 80%; transform: perspective(1400px) translateY(calc(var(--depth-travel) * -24%)) rotateX(calc(var(--depth-travel) * 24deg)) rotateY(calc(var(--depth-travel) * -5deg)) scaleY(1.13);
@@ -74,16 +57,10 @@ main > section { --section-progress: 0; }
   .tool-cube { transform: translate(calc(var(--depth-travel) * -94%), calc(var(--section-progress) * 45px)) rotateX(calc(-23deg + var(--depth-travel) * 115deg)) rotateY(calc(32deg + var(--depth-travel) * 245deg)); }
 
   /* Scroll carries the film flare along its own rail, away from the video and controls. */
-  .reel-light::after { transform-origin: left center; transform: perspective(420px) translateX(calc(var(--section-progress) * 245%)) rotateY(calc(var(--depth-travel) * 26deg)); }
 
   /* Alternating index plates step into depth as the workflow line travels. */
-  .process-list { background: linear-gradient(90deg, #d3ff391f, #d3ff3900) left top / 2px calc(var(--section-progress) * 100%) no-repeat; }
-  .process-list li > span::before { transform: perspective(180px) translate(calc(var(--depth-travel) * 20px), calc(var(--depth-travel) * 34px)) rotateY(calc(var(--depth-travel) * 72deg)) translateZ(calc(var(--depth-travel) * 16px)); }
-  .process-list li:nth-child(even) > span::before { transform: perspective(180px) translate(calc(var(--depth-travel) * -20px), calc(var(--depth-travel) * -34px)) rotateX(calc(var(--depth-travel) * -76deg)); }
 
   /* The inner noir border slides independently of the user-controlled 3D carousel. */
-  .testimonials .quote { overflow: hidden; }
-  .testimonials .quote::before { transform: perspective(1100px) translateX(calc(var(--depth-travel) * 18%)) rotateY(calc(var(--depth-travel) * -14deg)); }
 
   /* A receding grid meets a short hinged edge above the form. */
   .contact { background-position: center, calc(var(--section-progress) * 150px) calc(var(--section-progress) * 72px), center; }

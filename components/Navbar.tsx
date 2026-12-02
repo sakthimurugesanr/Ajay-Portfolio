@@ -2,7 +2,7 @@
 import { useRef, useState } from 'react';
 import { motion, useReducedMotion } from 'framer-motion';
 
-const links = [['#about', 'About'], ['#education', 'Education'], ['#work', 'Work'], ['#past-work', 'Past Work'], ['#showreel', 'Showreel']];
+const links = [['#about', 'About'], ['#experience', 'Experience'], ['#education', 'Education'], ['#work', 'Work'], ['#skills', 'Skills'], ['#showreel', 'Reels']];
 
 export default function Navbar() {
   const [open, setOpen] = useState(false);

@@ -1,65 +1,82 @@
 'use client';
 import Image from 'next/image';
-import dynamic from 'next/dynamic';
-import { motion, useReducedMotion } from 'framer-motion';
-import { Component, useEffect, useId, useRef, useState, type PointerEvent, type ReactNode } from 'react';
-import { projects } from '@/lib/data';
+import { useMotionValueEvent, useReducedMotion, useScroll } from 'framer-motion';
+import { useRef, useState } from 'react';
+import { colourPsychologySlides, projects } from '@/lib/data';
+import ArtworkDetails from './ArtworkDetails';
+import ArtworkDialog from './ArtworkDialog';
 
 type Project = (typeof projects)[number];
 const categories = [...new Set(projects.map(item => item.kind))];
-const ProjectRipple = dynamic(() => import('./ProjectRipple'), { ssr: false });
-class RippleBoundary extends Component<{ children: ReactNode }, { failed: boolean }> {
-  state = { failed: false };
-  static getDerivedStateFromError() { return { failed: true }; }
-  render() { return this.state.failed ? null : this.props.children; }
+
+function ColourPreview({ onOpen }: { onOpen: (slide: number) => void }) {
+  const frame = useRef<HTMLSpanElement>(null);
+  const [index, setIndex] = useState(0);
+  const reduced = useReducedMotion();
+  const { scrollYProgress } = useScroll({ target: frame, offset: ['start 0.8', 'end 0.4'] });
+  useMotionValueEvent(scrollYProgress, 'change', progress => {
+    if (!reduced) {
+      const next = Math.max(0, Math.min(colourPsychologySlides.length - 1, Math.floor(progress * colourPsychologySlides.length)));
+      setIndex(next);
+    }
+  });
+  const active = reduced ? 0 : index;
+
+  return <button type="button" className="project-card" data-cursor="VIEW" onClick={() => onOpen(active)}
+    aria-haspopup="dialog" aria-label="View Colour Psychology gallery">
+    <span ref={frame} className="project-visual">
+      {colourPsychologySlides.map((slide, slideIndex) => (
+        <Image key={slide.src} src={slide.src} alt={active === slideIndex ? slide.alt : ''} fill
+          sizes="(max-width: 479px) 90vw, (max-width: 900px) 46vw, 30vw" className="featured-slide" data-active={active === slideIndex} />
+      ))}
+      <span className="project-open" aria-hidden="true">↗</span>
+    </span>
+    <span className="project-meta"><strong>Colour Psychology</strong><span className="mono">Carousel design</span></span>
+  </button>;
 }
 
 export default function Work() {
-  const dialog = useRef<HTMLDialogElement>(null);
-  const pointer = useRef({ x: .5, y: .5 });
   const [category, setCategory] = useState<string | null>(null);
-  const [hovered, setHovered] = useState<string | null>(null);
   const [project, setProject] = useState<Project | null>(null);
-  const reduced = useReducedMotion();
-  const titleId = useId();
-  useEffect(() => {
-    if (project && dialog.current && !dialog.current.open) {
-      dialog.current.showModal();
-      dialog.current.querySelector('button')?.focus();
-    }
-  }, [project]);
-  function updatePointer(event: PointerEvent<HTMLButtonElement>) {
-    if (event.pointerType !== 'mouse' || reduced) return;
-    const box = event.currentTarget.getBoundingClientRect();
-    pointer.current = { x: (event.clientX - box.left) / box.width, y: 1 - (event.clientY - box.top) / box.height };
-  }
+  const [slideIndex, setSlideIndex] = useState(0);
   const visibleProjects = category ? projects.filter(item => item.kind === category) : projects;
-  return <section id="work" className="section work">
+  const slide = project?.id === 'colour-psychology' ? colourPsychologySlides[slideIndex] : undefined;
+  const activeImage = slide?.src ?? project?.image;
+  return <section id="concept-work" className="section work">
     <div className="wrap">
-      <div className="section-heading"><h2>Selected work</h2><span className="section-aside mono">Concept projects</span></div>
-      <div className="work-filters" role="group" aria-label="Project categories">
-        {[null, ...categories].map(filter => <button key={filter ?? 'all'} type="button" aria-pressed={category === filter} onClick={() => { setCategory(filter); setHovered(null); }}>{filter ?? 'All work'}</button>)}
-      </div>
-      <div className="sr-only" role="status">{visibleProjects.length} {visibleProjects.length === 1 ? 'project' : 'projects'}</div>
-      <div className="work-bento" data-filtered={category !== null}>
+      <div className="section-heading"><h2>Featured Projects</h2></div>
+      <div className="work-bento">
           {visibleProjects.map(item => <article className="project" key={item.id}>
-            <button type="button" className="project-card" onPointerEnter={event => { if (event.pointerType === 'mouse' && !reduced && !dialog.current?.open) setHovered(item.id); }} onPointerMove={updatePointer} onPointerLeave={() => setHovered(null)} data-cursor="VIEW" onClick={() => { setHovered(null); setProject(item); }} aria-haspopup="dialog" aria-label={`View ${item.title} case study`}>
-              <motion.span className="project-visual" layoutId={reduced ? undefined : item.id}>
-                <Image src={item.image} alt={item.alt} fill sizes="(max-width: 720px) 93vw, 58vw" />
-                {hovered === item.id && !reduced && <motion.span className="project-ripple" aria-hidden="true"><RippleBoundary><ProjectRipple image={item.image} pointer={pointer} /></RippleBoundary></motion.span>}
+            {item.id === 'colour-psychology' ? <ColourPreview onOpen={index => { setSlideIndex(index); setProject(item); }} /> :
+            <button type="button" className="project-card" data-cursor="VIEW" onClick={() => setProject(item)} aria-haspopup="dialog" aria-label={`View ${item.title} case study`}>
+              <span className="project-visual">
+                <Image src={item.image} alt={item.alt} fill sizes="(max-width: 479px) 90vw, (max-width: 900px) 46vw, 30vw" />
                 <span className="project-open" aria-hidden="true">↗</span>
-              </motion.span>
+              </span>
               <span className="project-meta"><strong>{item.title}</strong><span className="mono">{item.kind}</span></span>
-            </button>
+            </button>}
           </article>)}
       </div>
+      <div className="work-filters" role="group" aria-label="Project categories">
+        {[null, ...categories].map(filter => <button key={filter ?? 'all'} type="button" aria-pressed={category === filter} onClick={() => setCategory(filter)}>{filter ?? 'All work'}</button>)}
+      </div>
+      <div className="sr-only" role="status">{visibleProjects.length} {visibleProjects.length === 1 ? 'project' : 'projects'}</div>
     </div>
-    <dialog ref={dialog} className="case-dialog" aria-labelledby={titleId} onClose={() => setProject(null)} data-lenis-prevent>
-      {project && <motion.article initial={reduced ? false : { opacity: 0, scale: .96 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: .35 }}>
-        <div className="case-bar"><span className="mono">Concept project / {project.kind}</span><button type="button" className="action" onClick={() => dialog.current?.close()}>Close case study <span aria-hidden="true">×</span></button></div>
-        <motion.div className="case-image" layoutId={reduced ? undefined : project.id}><Image src={project.image} alt={project.alt} fill sizes="100vw" /></motion.div>
-        <div className="case-copy"><h2 id={titleId}>{project.title}</h2><p>{project.description}</p></div>
-      </motion.article>}
-    </dialog>
+    <ArtworkDialog open={Boolean(project)} label={project?.title ?? ''} onClose={() => setProject(null)}>
+      {project && activeImage && <>
+        <div className="case-image">
+          <Image src={activeImage} alt={slide?.alt ?? project.alt} fill sizes="(max-width: 650px) 93vw, 1100px" />
+        </div>
+        {slide && <div className="featured-thumbnails" role="group" aria-label="Colour Psychology slides">
+          {colourPsychologySlides.map((item, index) => (
+            <button key={item.src} type="button" onClick={() => setSlideIndex(index)} aria-pressed={index === slideIndex}>
+              <Image src={item.src} alt="" width={80} height={100} />
+              <span>{item.color}</span>
+            </button>
+          ))}
+        </div>}
+        <div className="case-copy"><h2>{project.title}</h2><p>{project.description}</p><p><strong>Brand</strong> THE FOKXX COMPANY</p><ArtworkDetails key={activeImage} src={activeImage} /></div>
+      </>}
+    </ArtworkDialog>
   </section>;
 }

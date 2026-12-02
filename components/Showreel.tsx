@@ -1,79 +1,68 @@
 'use client';
+
 import Image from 'next/image';
 import { useRef, useState } from 'react';
-import { clips } from '@/lib/data';
-import { gsap, useGSAP } from '@/lib/gsap-register';
 
-const format = (seconds: number) => `${String(Math.floor(seconds / 60)).padStart(2, '0')}:${String(Math.floor(seconds % 60)).padStart(2, '0')}`;
+type Clip = { title: string; src: string; brand?: string; poster?: string };
 
-export default function Showreel() {
-  const root = useRef<HTMLElement>(null);
-  const screen = useRef<HTMLDivElement>(null);
-  const video = useRef<HTMLVideoElement>(null);
-  const [selected, setSelected] = useState(0);
-  const [playing, setPlaying] = useState(false);
-  const [muted, setMuted] = useState(true);
-  const [time, setTime] = useState(0);
-  const [duration, setDuration] = useState(0);
-  const [error, setError] = useState('');
-  const clip = clips[selected];
+export default function Showreel({ clips }: { clips: Clip[] }) {
+  const [selectedSrc, setSelectedSrc] = useState(clips[0]?.src);
+  const [failedSrc, setFailedSrc] = useState<string>();
+  const player = useRef<HTMLDivElement>(null);
+  const clip = clips.find(item => item.src === selectedSrc) ?? clips[0];
+  if (!clip) return null;
 
-  useGSAP(() => {
-    const match = gsap.matchMedia();
-    match.add('(prefers-reduced-motion: no-preference)', () => {
-      gsap.from('.reel-title-word', { yPercent: 108, stagger: .09, duration: .85, ease: 'power4.out',
-        scrollTrigger: { trigger: '.reel-editorial', start: 'top 84%', once: true } });
-    });
-    return () => match.revert();
-  }, { scope: root });
-  async function togglePlayback() {
-    const player = video.current;
-    if (!player) return;
-    if (!player.paused) { player.pause(); return; }
-    try { await player.play(); setError(''); } catch { setError('Playback is unavailable. Choose another clip.'); }
+  const groups = new Map<string, Clip[]>();
+  for (const item of clips) {
+    const brand = item.brand ?? 'Other reels';
+    const group = groups.get(brand);
+    if (group) group.push(item);
+    else groups.set(brand, [item]);
   }
-  async function fullscreen() {
-    const player = video.current as (HTMLVideoElement & { webkitEnterFullscreen?: () => void }) | null;
-    try {
-      if (document.fullscreenElement) await document.exitFullscreen();
-      else if (document.fullscreenEnabled && screen.current?.requestFullscreen) await screen.current.requestFullscreen();
-      else if (player?.webkitEnterFullscreen) player.webkitEnterFullscreen();
-      else setError('Fullscreen is unavailable on this device.');
-    } catch { setError('Fullscreen is unavailable on this device.'); }
+
+  function selectReel(src: string) {
+    if (src !== clip.src) {
+      setSelectedSrc(src);
+      setFailedSrc(undefined);
+    }
+    if (window.matchMedia('(max-width: 760px)').matches) {
+      player.current?.scrollIntoView({ block: 'start', behavior: 'instant' });
+    }
   }
-  return <section className="section showreel" id="showreel" ref={root}>
+
+  return <section className="section showreel" id="showreel" aria-labelledby="reels-heading">
     <div className="wrap">
-      <div className="section-heading reel-editorial">
-        <div><h2 aria-label="Video editing"><span className="reel-title-line" aria-hidden="true"><span className="reel-title-word">Video</span></span><span className="reel-title-line" aria-hidden="true"><span className="reel-title-word">editing.</span></span></h2></div>
-      </div>
-      <div className="reel-light" aria-hidden="true" />
-      <div ref={screen} className="player-stage"><div className="player">
-        <div className="video-viewport">
-          <video key={clip.src} ref={video} src={clip.src} poster={clip.image} muted={muted} playsInline preload="metadata"
-            aria-label={clip.title} onPlay={() => setPlaying(true)} onPause={() => setPlaying(false)} onEnded={() => setPlaying(false)}
-            onTimeUpdate={event => setTime(event.currentTarget.currentTime)} onLoadedMetadata={event => setDuration(event.currentTarget.duration)}
-            onError={() => setError('This clip could not be loaded.')} />
-          {!playing && <button type="button" className="video-play" onClick={togglePlayback} data-cursor="PLAY" aria-label={`Play ${clip.title}`}>▶</button>}
+      <div className="section-heading"><h2 id="reels-heading">Edited Reels</h2></div>
+      <div className="reel-layout">
+        <div ref={player} className="reel-stage" id="reel-player">
+          <div className="reel-screen">
+            <video key={clip.src} src={clip.src} poster={clip.poster} controls playsInline preload="none"
+              aria-label={clip.title} onError={() => setFailedSrc(clip.src)} />
+          </div>
+          <div className="reel-current" aria-live="polite">
+            {clip.brand && <p className="mono">{clip.brand}</p>}
+            <h3>{clip.title}</h3>
+            {failedSrc === clip.src && <p role="status">This reel couldn’t play here. <a href={clip.src}>Open the video file</a>.</p>}
+          </div>
         </div>
-        <div className="player-controls">
-          <button type="button" onClick={togglePlayback} aria-label={playing ? 'Pause' : 'Play'}>{playing ? 'Ⅱ' : '▶'}</button>
-          <span className="mono">{format(time)} / {format(duration)}</span>
-          <label className="mono" htmlFor="reel-seek">Seek</label>
-          <input type="range" id="reel-seek" min={0} max={duration || 1} step=".1" value={time} onChange={event => { if (video.current) { video.current.currentTime = Number(event.target.value); setTime(video.current.currentTime); } }} />
-          <button type="button" className="mono" onClick={() => setMuted(!muted)} aria-label={muted ? 'Unmute' : 'Mute'}>{muted ? 'Muted' : 'Sound'}</button>
-          <button type="button" onClick={fullscreen} aria-label="Toggle fullscreen">⛶</button>
+        <div className="reel-library" aria-labelledby="reel-library-heading">
+          <h3 id="reel-library-heading">Browse reels</h3>
+          <div className="reel-list" data-lenis-prevent>
+            {[...groups].map(([brand, items]) => <section className="reel-group" key={brand}>
+              <h4 className="mono">{brand}</h4>
+              <ul>
+                {items.map(item => <li key={item.src}>
+                  <button type="button" aria-pressed={clip.src === item.src} aria-controls="reel-player"
+                    onClick={() => selectReel(item.src)}>
+                    {item.poster && <Image src={item.poster} alt="" width={40} height={60} />}
+                    <span>{item.title}</span>
+                    <span className="reel-list-icon" aria-hidden="true">▶</span>
+                  </button>
+                </li>)}
+              </ul>
+            </section>)}
+          </div>
         </div>
-        {error && <p className="video-error" role="status">{error}</p>}
-      </div></div>
-      <div className="timeline" aria-label="Video clips">
-        <span className="track-label mono">V1</span>
-        {clips.map((item, index) => <button type="button" key={item.src} aria-pressed={selected === index}
-          onClick={() => { if (index !== selected) { setSelected(index); setPlaying(false); setTime(0); setDuration(0); setError(''); } }}>
-          <Image src={item.image} alt="" width={96} height={56} />
-          <video src={item.src} muted playsInline loop preload="none" aria-hidden="true" onPointerEnter={event => { if (event.pointerType === 'mouse' && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) void event.currentTarget.play().catch(() => {}); }} onPointerLeave={event => event.currentTarget.pause()} />
-          <span className="mono">{item.title}</span>
-        </button>)}
-        <div className="timeline-playhead" aria-hidden="true" style={{ '--clip': selected, '--time': duration ? time / duration : 0 } as React.CSSProperties} />
       </div>
     </div>
   </section>;

@@ -15,10 +15,12 @@ import MotionRoot from '@/components/MotionRoot';
 import Education from '@/components/Education';
 import PastWork from '@/components/PastWork';
 
+import { getReels, getWorkCollections } from '@/lib/work';
+
 export default function Home() {
   return <MotionRoot>
     <Preloader /><Cursor /><ScrollProgress /><Navbar />
-    <main id="main" tabIndex={-1}><Hero3D /><About /><Education /><Work /><PastWork /><Skills /><Showreel /><Process /><Testimonials /><Contact /></main>
+    <main id="main" tabIndex={-1}><Hero3D /><About /><Education /><Work /><PastWork collections={getWorkCollections()} /><Skills /><Showreel clips={getReels()} /><Process /><Testimonials /><Contact /></main>
     <Footer />
   </MotionRoot>;
 }
