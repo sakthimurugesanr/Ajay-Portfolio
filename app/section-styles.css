@@ -19,6 +19,9 @@
 .about .about-grid { grid-template-columns: minmax(0, 1.3fr) minmax(0, .7fr); }
 .about h2 { font-size: clamp(2.15rem, 5.4vw, 5.6rem); }
 .about-copy p, .about .metrics dt { color: #494b43; }
+.about-freelancer {
+  padding: .06em .24em; border-radius: .14em; background: var(--accent); color: var(--ink);
+}
 .about-highlight {
   padding: .06em .24em; border-radius: .14em; background: #632b94; color: #fff;
   font-weight: 750; -webkit-box-decoration-break: clone; box-decoration-break: clone;
