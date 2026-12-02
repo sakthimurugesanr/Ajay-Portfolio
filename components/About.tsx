@@ -29,7 +29,7 @@ export default function About() {
     <div className="wrap about-grid">
       <div className="about-copy"><div data-reveal>
         <h2>About me</h2>
-        <p><mark className="about-highlight">I’m Ajay Kumar, a graphic designer and video editor.</mark> As a <strong className="about-freelancer">freelancer</strong>, I create branding, social media content, motion graphics, and clean video edits for digital platforms.</p>
+        <p><mark className="about-highlight">I’m Ajay Kumar.V, a graphic designer and video editor.</mark> As a <strong className="about-freelancer">freelancer</strong>, I create branding, social media content, motion graphics, and clean video edits for digital platforms.</p>
         <p>I use Adobe Creative Suite to take projects from the first idea to the final export. I follow current design trends and pay close attention to detail, quality, and deadlines.</p>
         <p ref={signature} className="about-signature" aria-hidden="true">
           Ajay Kumar

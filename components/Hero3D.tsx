@@ -21,7 +21,7 @@ export default function Hero3D() {
     <div className="wrap hero-inner">
       <div className="hero-top mono"><span><i /> Independent portfolio</span><span>Design / Motion</span></div>
       <div className="hero-main">
-        <h1 className="hero-title" aria-label="Ajay Kumar">{['AJAY', 'KUMAR'].map(word => <span className="hero-word" aria-hidden="true" key={word}>{[...word].map((letter, index) => <span className="hero-letter" key={index}>{letter}</span>)}</span>)}</h1>
+        <h1 className="hero-title" aria-label="Ajay Kumar.V">{['AJAY', 'KUMAR'].map(word => <span className="hero-word" aria-hidden="true" key={word}>{[...word].map((letter, index) => <span className="hero-letter" key={index}>{letter}</span>)}</span>)}</h1>
       </div>
       <div className="hero-bottom">
         <p>Graphic Designer <span>&</span><br />Video Editor</p>
